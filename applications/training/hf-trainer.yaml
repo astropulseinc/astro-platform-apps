@@ -5,8 +5,8 @@
 # hf-trainer/run.sh there, saves a checkpoint every 5 steps and resumes from
 # the latest one after a restart.
 #
-# Before you apply: a profile (profiles/), the model-training add-on with its
-# workspace storage set, and training turned on for your organization.
+# Before you apply: a profile (profiles/) and the model-training add-on with
+# its workspace storage set.
 #
 # Apply:  astroctl app apply -f hf-trainer.yaml --dry-run, then without --dry-run
 # Check:  astroctl app get hf-trainer

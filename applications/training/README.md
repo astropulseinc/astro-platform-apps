@@ -12,7 +12,6 @@ model it trains. Each run is a version of the application.
 - A profile ([`../../profiles/`](../../profiles/)).
 - The `model-training` add-on, with `workspace.storage` set to one of the
   cluster's storage bindings.
-- Training turned on for your organization.
 
 ## What the script does
 
