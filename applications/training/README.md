@@ -1,0 +1,32 @@
+# Training applications
+
+A training application runs one training job on your cluster and saves the
+model it trains. Each run is a version of the application.
+
+| File | Trains |
+|---|---|
+| [`hf-trainer.yaml`](hf-trainer.yaml) | Your own Hugging Face Trainer script, [`hf-trainer/train.py`](hf-trainer/train.py), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU |
+
+## Before you apply
+
+- A profile ([`../../profiles/`](../../profiles/)).
+- The `model-training` add-on, with `workspace.storage` set to one of the
+  cluster's storage bindings.
+- Training turned on for your organization.
+
+## What the script does
+
+The run downloads the base model to `/workspace/model` and the dataset to
+`/workspace/data` before it starts. The script saves checkpoints to
+`ASTRO_CHECKPOINT_DIR` and resumes from the latest one there, and writes the
+final model, in Hugging Face layout, to `ASTRO_OUTPUT_DIR`.
+
+## Apply
+
+```bash
+astroctl app apply -f hf-trainer.yaml --dry-run
+astroctl app apply -f hf-trainer.yaml
+astroctl app get hf-trainer
+```
+
+Docs: [Train a model](https://astropulse.io/docs/latest/platform/guides/applications/train-a-model#your-own-code)
