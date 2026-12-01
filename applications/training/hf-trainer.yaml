@@ -33,6 +33,6 @@ spec:
       resources:
         cpu: "2"
         memory: 4Gi
-      maxDurationSeconds: 3600
+      maxDuration: 1h
       workspace:
         size: 10Gi
