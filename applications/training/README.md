@@ -28,4 +28,4 @@ astroctl app apply -f hf-trainer.yaml
 astroctl app get hf-trainer
 ```
 
-Docs: [Train a model](https://astropulse.io/docs/latest/platform/guides/applications/train-a-model#your-own-code)
+Docs: [Your own code](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/your-own-code)
