@@ -16,10 +16,11 @@ model it trains. Each run is a version of the application.
 
 ## What the script does
 
-The run downloads the base model to `/workspace/model` and the dataset to
-`/workspace/data` before it starts. The script saves checkpoints to
-`ASTRO_CHECKPOINT_DIR` and resumes from the latest one there, and writes the
-final model, in Hugging Face layout, to `ASTRO_OUTPUT_DIR`.
+The run downloads the base model to `/workspace/model` before it starts.
+`hf-trainer` also gets the dataset in `/workspace/data`; `oumi-sft` downloads
+the dataset its `train.yaml` names from Hugging Face as it trains. Each saves
+checkpoints to `ASTRO_CHECKPOINT_DIR`, resumes from the latest one there, and
+writes the final model, in Hugging Face layout, to `ASTRO_OUTPUT_DIR`.
 
 ## Apply
 

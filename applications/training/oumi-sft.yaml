@@ -1,4 +1,4 @@
-# Oumi, checked out from Git
+# An Oumi config, checked out from Git
 #
 # SmolLM2 135M Instruct fine-tuned with Oumi on 32 records of the Alpaca
 # (cleaned) dataset for 12 steps, on CPU. The run checks this repository out
