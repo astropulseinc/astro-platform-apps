@@ -26,6 +26,11 @@ spec:
           repoURL: https://github.com/astropulseinc/astro-platform-apps
           path: applications/training/hf-trainer
         command: ["sh", "run.sh"]
+        env:
+          - name: SAMPLES
+            value: "64"
+          - name: MAX_STEPS
+            value: "20"
         checkpointing: Resumable
       baseModel:
         uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
