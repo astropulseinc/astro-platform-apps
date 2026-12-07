@@ -6,6 +6,7 @@ model it trains. Each run is a version of the application.
 | File | Trains |
 |---|---|
 | [`hf-trainer.yaml`](hf-trainer.yaml) | Your own Hugging Face Trainer script, [`hf-trainer/train.py`](hf-trainer/train.py), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU |
+| [`oumi-sft.yaml`](oumi-sft.yaml) | An [Oumi](https://oumi.ai/docs) config, [`oumi-sft/train.yaml`](oumi-sft/train.yaml), run with `oumi train` by [`oumi-sft/run.sh`](oumi-sft/run.sh), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU |
 
 ## Before you apply
 
