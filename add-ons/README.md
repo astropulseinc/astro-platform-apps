@@ -21,6 +21,7 @@ In the console: Infrastructure > Kubernetes, open the cluster, then its
 | [`cost-visibility.yaml`](cost-visibility.yaml) | Cost Visibility | Usage and cost per application and model |
 | [`vulnerability-scanning.yaml`](vulnerability-scanning.yaml) | Vulnerability Scanning | Known vulnerabilities in running images |
 | [`model-serving.yaml`](model-serving.yaml) | Model Serving | Serves model applications behind an OpenAI-compatible API |
+| [`model-training.yaml`](model-training.yaml) | Model Training | Runs training applications and keeps the model each run saves |
 | [`gateway.yaml`](gateway.yaml) | Gateway | HTTPS for model endpoints, with access policies enforced |
 | [`workload-queueing.yaml`](workload-queueing.yaml) | Workload Queueing | GPU quotas shared between teams and models |
 | [`accelerator-metrics.yaml`](accelerator-metrics.yaml) | Accelerator Metrics | GPU utilization, memory and power per application |
