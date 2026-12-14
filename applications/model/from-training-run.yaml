@@ -8,8 +8,8 @@
 #
 # Before you apply: the run succeeded; the cert-manager and model-serving
 # add-ons (add-ons/); and the model-training add-on publishes models to a
-# bucket (output in add-ons/model-training.yaml) or keeps workspaces on a
-# Shared storage binding.
+# bucket the model-serving add-on can read (output in
+# add-ons/model-training.yaml), or keeps workspaces on a Shared storage binding.
 #
 # Apply:  astroctl app apply -f from-training-run.yaml --dry-run, then without --dry-run
 # Check:  astroctl app get chat

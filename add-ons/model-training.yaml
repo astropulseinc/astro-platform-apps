@@ -5,7 +5,8 @@
 # AstroPulse creates has the binding `dedicated` on its default StorageClass;
 # check with: astroctl infra k8s storage get <YOUR_CLUSTER_NAME>. A run on more
 # than one node, or a model served from a run's workspace, needs a `Shared`
-# binding. Without `output`, each run's model stays on the cluster.
+# binding. Without `output`, each run's model stays on the cluster. A change
+# here applies to new training applications only.
 #
 # Apply: astroctl infra k8s addons apply -f model-training.yaml
 apiVersion: platform.astropulse.io/v1

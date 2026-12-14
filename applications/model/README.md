@@ -25,7 +25,7 @@ runtime, checks the cluster can hold the model, and scales its replicas.
 | GPU files | GPU capacity: a GPU node group ([`../../clusters/aws/eks/gpu-node-group.yaml`](../../clusters/aws/eks/gpu-node-group.yaml)) or the Node Autoscaling GPU pool ([`../../add-ons/karpenter-gpu-pool.yaml`](../../add-ons/karpenter-gpu-pool.yaml)) |
 | scaling on waiting requests | The `cost-visibility` and `workload-autoscaling` add-ons |
 | endpoints | Your domain verified (Integrations > Domains); the `gateway` add-on and cert-manager with a DNS solver ([`../../add-ons/cert-manager-letsencrypt-dns.yaml`](../../add-ons/cert-manager-letsencrypt-dns.yaml)); the access policy ([`../../access-policies/`](../../access-policies/)) |
-| `from-training-run*.yaml` | The training run succeeded; the `model-training` add-on publishes models to a bucket, or keeps workspaces on `Shared` storage ([`../../add-ons/model-training.yaml`](../../add-ons/model-training.yaml)) |
+| `from-training-run*.yaml` | The training run succeeded; the `model-training` add-on publishes models to a bucket the `model-serving` add-on can read, or keeps workspaces on `Shared` storage ([`../../add-ons/model-training.yaml`](../../add-ons/model-training.yaml)) |
 | `queued.yaml` | The `workload-queueing` add-on with an `inference` queue ([`../../add-ons/workload-queueing.yaml`](../../add-ons/workload-queueing.yaml)) |
 | gated models | Hugging Face connected once for your organization: `echo "$HF_TOKEN" | astroctl integrations huggingface connect --token-stdin` or Integrations > Hugging Face |
 

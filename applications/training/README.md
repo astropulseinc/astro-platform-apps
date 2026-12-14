@@ -27,8 +27,9 @@ for an adapter on its base model.
 - The `model-training` add-on, with `workspace.storage` set to one of the
   cluster's storage bindings ([`../../add-ons/model-training.yaml`](../../add-ons/model-training.yaml)).
 - To serve a run's model: the add-on publishes models to a bucket, or its
-  `workspace.storage` is a `Shared` binding. The dry run warns when neither is
-  true.
+  `workspace.storage` is a `Shared` binding, set before the application's
+  first run, since an application keeps the workspace it got first. The dry
+  run warns when neither is true.
 - The built-in recipes run on x86-64 (`amd64`) nodes.
 
 ## What your own code does
