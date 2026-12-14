@@ -12,7 +12,7 @@ runtime, checks the cluster can hold the model, and scales its replicas.
 | [`from-training-run.yaml`](from-training-run.yaml) | The full model a training run saved ([`../training/sft.yaml`](../training/sft.yaml)), on CPU | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/serving) |
 | [`from-training-run-adapter.yaml`](from-training-run-adapter.yaml) | The LoRA adapter a training run saved ([`../training/sft-lora.yaml`](../training/sft-lora.yaml)), on the base model it trained from | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/serving#serve-an-adapter-on-its-base-model) |
 | [`adapters.yaml`](adapters.yaml) | Two LoRA adapters from your bucket beside one base model, each under its own model name | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model#settings) |
-| [`sklearn.yaml`](sklearn.yaml) | A scikit-learn model on the Open Inference Protocol (V2), scaled on CPU use; other predictive formats work the same way | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model/sizing-and-scaling#runtimes) |
+| [`sklearn.yaml`](sklearn.yaml) | A scikit-learn model from your bucket on the Open Inference Protocol (V2), scaled on CPU use; other predictive formats work the same way | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model/sizing-and-scaling#runtimes) |
 | [`serving-limits.yaml`](serving-limits.yaml) | Context length, KV cache and concurrent requests per replica, on CPU | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model/sizing-and-scaling#context-length) |
 | [`gpu.yaml`](gpu.yaml) | Qwen3 8B on an NVIDIA L4 per replica, 1 to 4 replicas on waiting requests | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model/sizing-and-scaling#scaling) |
 | [`multi-gpu.yaml`](multi-gpu.yaml) | Qwen3 32B split across 4 L4 GPUs of one node (tensor parallel) | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model/sizing-and-scaling#very-large-models) |
@@ -37,9 +37,10 @@ runtime, checks the cluster can hold the model, and scales its replicas.
 | scaling on waiting requests | The `cost-visibility` and `workload-autoscaling` add-ons |
 | endpoints | Your domain verified (Integrations > Domains); the `gateway` add-on and cert-manager with a DNS solver ([`../../add-ons/cert-manager-letsencrypt-dns.yaml`](../../add-ons/cert-manager-letsencrypt-dns.yaml)); the access policy ([`../../access-policies/`](../../access-policies/)) |
 | `from-training-run*.yaml` | The training run succeeded; the `model-training` add-on publishes models to a bucket the `model-serving` add-on can read, or keeps workspaces on `Shared` storage ([`../../add-ons/model-training.yaml`](../../add-ons/model-training.yaml)) |
-| `from-bucket.yaml`, `adapters.yaml`, `streamed.yaml` | The bucket folder under the `model-serving` add-on's `buckets` ([`../../add-ons/model-serving.yaml`](../../add-ons/model-serving.yaml)) |
+| `from-bucket.yaml`, `adapters.yaml`, `sklearn.yaml`, `streamed.yaml` | The bucket folder under the `model-serving` add-on's `buckets` ([`../../add-ons/model-serving.yaml`](../../add-ons/model-serving.yaml)) |
 | `cached.yaml` | The `model-serving` add-on's `modelCache` on the GPU nodes, on a cluster AstroPulse created |
-| `spot.yaml` | GPU capacity that buys Spot, such as the Node Autoscaling GPU pool, on a cluster AstroPulse created |
+| `spot.yaml` | GPU capacity that buys Spot, such as the Node Autoscaling GPU pool with `Spot` in `gpuCapacityTypes`, on a cluster AstroPulse created |
+| `multi-gpu.yaml`, `streamed.yaml` | Nodes with 4 L4 GPUs each, such as the Node Autoscaling GPU pool with `gpuLimit` at least 4 |
 | `queued.yaml` | The `workload-queueing` add-on with an `inference` queue ([`../../add-ons/workload-queueing.yaml`](../../add-ons/workload-queueing.yaml)) |
 | gated models | Hugging Face connected once for your organization: `echo "$HF_TOKEN" | astroctl integrations huggingface connect --token-stdin` or Integrations > Hugging Face |
 

@@ -1,8 +1,8 @@
 # A vision model that reads several images per request
 #
 # Qwen2.5 VL 3B Instruct on one NVIDIA L4 per replica. Up to 4 images may come
-# in one request, such as the pages of a document; the runtime's own default is
-# one.
+# in one request, such as the pages of a document; one image is a common
+# runtime default.
 #
 # Before you apply: a profile (profiles/); the cert-manager and model-serving
 # add-ons; and GPU capacity (see gpu.yaml).

@@ -5,8 +5,9 @@
 # replaced. `Any`, the default, takes whichever the node pool has.
 #
 # Before you apply: a profile (profiles/); the cert-manager and model-serving
-# add-ons; and GPU capacity that offers Spot, such as the karpenter GPU node
-# pool (add-ons/karpenter-gpu-pool.yaml).
+# add-ons; and GPU capacity that buys Spot, such as the karpenter GPU node
+# pool (add-ons/karpenter-gpu-pool.yaml) with Spot in its gpuCapacityTypes.
+# A Spot model with no Spot capacity waits for a node.
 #
 # Apply:  astroctl app apply -f spot.yaml --dry-run, then without --dry-run
 # Check:  astroctl app get qwen-spot

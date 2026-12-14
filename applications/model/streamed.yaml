@@ -7,7 +7,8 @@
 #
 # Before you apply: a profile (profiles/); the cert-manager add-on; the
 # model-serving add-on with the folder under `buckets`, or with an `identity`
-# that can read it (add-ons/model-serving.yaml); and nodes with 4 L4 GPUs each.
+# that can read it (add-ons/model-serving.yaml); and nodes with 4 L4 GPUs each
+# (see multi-gpu.yaml).
 #
 # Apply:  astroctl app apply -f streamed.yaml --dry-run, then without --dry-run
 # Check:  astroctl app get qwen-streamed

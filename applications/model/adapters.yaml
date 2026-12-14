@@ -23,9 +23,9 @@ spec:
       uri: hf://Qwen/Qwen2.5-0.5B-Instruct
       adapters:
         - name: support
-          uri: s3://<YOUR_BUCKET>/adapters/support
+          uri: s3://<YOUR_BUCKET>/models/adapters/support
         - name: sales
-          uri: s3://<YOUR_BUCKET>/adapters/sales
+          uri: s3://<YOUR_BUCKET>/models/adapters/sales
       resources:
         cpu: "2"
         memory: 8Gi
