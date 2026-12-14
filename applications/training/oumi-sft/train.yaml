@@ -1,0 +1,25 @@
+model:
+  model_name: /workspace/model
+  model_max_length: 128
+  torch_dtype_str: float32
+  attn_implementation: sdpa
+
+data:
+  train:
+    datasets:
+      - dataset_name: yahma/alpaca-cleaned
+        sample_count: 32
+
+training:
+  trainer_type: TRL_SFT
+  output_dir: output
+  try_resume_from_last_checkpoint: true
+  max_steps: 12
+  save_steps: 4
+  save_final_model: true
+  per_device_train_batch_size: 2
+  learning_rate: 2.0e-05
+  logging_steps: 2
+  dataloader_num_workers: 0
+  enable_tensorboard: false
+  seed: 7

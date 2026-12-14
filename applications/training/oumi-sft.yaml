@@ -1,0 +1,37 @@
+# An Oumi config, checked out from Git
+#
+# SmolLM2 135M Instruct fine-tuned with Oumi on 32 records of the Alpaca
+# (cleaned) dataset for 12 steps, on CPU. The run checks this repository out
+# and runs run.sh in its applications/training/oumi-sft folder, which runs
+# oumi train with train.yaml. Oumi saves a checkpoint every 4 steps and resumes
+# from the latest one after a restart.
+#
+# Before you apply: a profile (profiles/) and the model-training add-on with
+# its workspace storage set.
+#
+# Apply:  astroctl app apply -f oumi-sft.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get oumi-sft
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: oumi-sft
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Training
+    training:
+      type: Container
+      container:
+        image: ghcr.io/oumi-ai/oumi@sha256:f74e8d7d7582cc403b5f26ba3dd693dc8112e1173cd7c746614cd14490cbd9e3
+        code:
+          repoURL: https://github.com/astropulseinc/astro-platform-apps
+          path: applications/training/oumi-sft
+        command: ["sh", "run.sh"]
+        checkpointing: Resumable
+      baseModel:
+        uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
+      resources:
+        cpu: "2"
+        memory: 4Gi
+      maxDuration: 1h
+      workspace:
+        size: 10Gi

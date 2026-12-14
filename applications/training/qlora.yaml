@@ -1,0 +1,42 @@
+# QLoRA in your own image
+#
+# SmolLM2 135M Instruct fine-tuned with QLoRA (a 4-bit base model with a small
+# trained adapter, merged into the model at the end) by qlora/qlora.py, on one
+# NVIDIA L4 GPU. The image is yours: build qlora/Dockerfile and push it to your
+# registry first:
+#
+#   docker build --platform linux/amd64 -t <YOUR_REGISTRY>/qlora:1 qlora
+#   docker push <YOUR_REGISTRY>/qlora:1
+#
+# The dataset is a JSON Lines file of chat messages in your bucket, which the
+# model-training add-on's identity can read from the namespace below.
+#
+# Before you apply: a profile (profiles/), the model-training add-on with its
+# workspace storage set, and amd64 nodes with an NVIDIA GPU (bf16 needs Ampere
+# or newer, such as an L4) and more than 32 GiB of memory.
+#
+# Apply:  astroctl app apply -f qlora.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get support-bot-qlora
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: support-bot-qlora
+  profileName: <YOUR_PROFILE_NAME>
+  namespace: support-bot-qlora
+  source:
+    type: Training
+    training:
+      type: Container
+      container:
+        image: <YOUR_REGISTRY>/qlora:1
+        command: ["python", "/app/qlora.py"]
+        checkpointing: Resumable
+      baseModel:
+        uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
+      dataset:
+        uri: s3://<YOUR_BUCKET>/support/v1/train.jsonl
+      resources:
+        accelerator:
+          gpu: { countPerNode: 1, model: "l4" }
+        memory: 32Gi
+      maxDuration: 4h

@@ -1,0 +1,44 @@
+# Your own Hugging Face Trainer script, checked out from Git
+#
+# SmolLM2 135M Instruct fine-tuned on 64 records of the Alpaca (cleaned)
+# dataset for 20 steps, on CPU. The run checks this repository out and runs
+# run.sh in its applications/training/hf-trainer folder. The
+# script saves a checkpoint every 5 steps and resumes from the latest one
+# after a restart.
+#
+# Before you apply: a profile (profiles/) and the model-training add-on with
+# its workspace storage set.
+#
+# Apply:  astroctl app apply -f hf-trainer.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get hf-trainer
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: hf-trainer
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Training
+    training:
+      type: Container
+      container:
+        image: python:3.12-slim
+        code:
+          repoURL: https://github.com/astropulseinc/astro-platform-apps
+          path: applications/training/hf-trainer
+        command: ["sh", "run.sh"]
+        env:
+          - name: SAMPLES
+            value: "64"
+          - name: MAX_STEPS
+            value: "20"
+        checkpointing: Resumable
+      baseModel:
+        uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
+      dataset:
+        uri: hf://yahma/alpaca-cleaned
+      resources:
+        cpu: "2"
+        memory: 4Gi
+      maxDuration: 1h
+      workspace:
+        size: 10Gi
