@@ -11,6 +11,8 @@ runtime, checks the cluster can hold the model, and scales its replicas.
 | [`api-keys-endpoint.yaml`](api-keys-endpoint.yaml) | Qwen3 8B at `https://qwen-chat.example.com`, callable with an API key |
 | [`jwt-endpoint.yaml`](jwt-endpoint.yaml) | Qwen3 8B at `https://chat.example.com`, callable with a JWT from your identity provider |
 | [`queued.yaml`](queued.yaml) | Qwen3 8B taking its GPU through a workload queue |
+| [`from-training-run.yaml`](from-training-run.yaml) | The full model a training run saved ([`../training/sft.yaml`](../training/sft.yaml)), on CPU |
+| [`from-training-run-adapter.yaml`](from-training-run-adapter.yaml) | The LoRA adapter a training run saved ([`../training/sft-lora.yaml`](../training/sft-lora.yaml)), on the base model it trained from |
 
 ## Before you apply
 
@@ -23,6 +25,7 @@ runtime, checks the cluster can hold the model, and scales its replicas.
 | GPU files | GPU capacity: a GPU node group ([`../../clusters/aws/eks/gpu-node-group.yaml`](../../clusters/aws/eks/gpu-node-group.yaml)) or the Node Autoscaling GPU pool ([`../../add-ons/karpenter-gpu-pool.yaml`](../../add-ons/karpenter-gpu-pool.yaml)) |
 | scaling on waiting requests | The `cost-visibility` and `workload-autoscaling` add-ons |
 | endpoints | Your domain verified (Integrations > Domains); the `gateway` add-on and cert-manager with a DNS solver ([`../../add-ons/cert-manager-letsencrypt-dns.yaml`](../../add-ons/cert-manager-letsencrypt-dns.yaml)); the access policy ([`../../access-policies/`](../../access-policies/)) |
+| `from-training-run*.yaml` | The training run succeeded; the `model-training` add-on publishes models to a bucket, or keeps workspaces on `Shared` storage ([`../../add-ons/model-training.yaml`](../../add-ons/model-training.yaml)) |
 | `queued.yaml` | The `workload-queueing` add-on with an `inference` queue ([`../../add-ons/workload-queueing.yaml`](../../add-ons/workload-queueing.yaml)) |
 | gated models | Hugging Face connected once for your organization: `echo "$HF_TOKEN" | astroctl integrations huggingface connect --token-stdin` or Integrations > Hugging Face |
 
@@ -42,4 +45,5 @@ curl https://qwen-chat.example.com/v1/models -H "Authorization: Bearer <YOUR_API
 
 In the console: Workloads > Models, then **Deploy model**.
 
-Docs: [Model source](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model)
+Docs: [Model source](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/model),
+[Serve a trained model](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/serving)

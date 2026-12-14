@@ -1,0 +1,25 @@
+# Serve the model a training run saved
+#
+# Serves run v1 of the training application chat-sft
+# (applications/training/sft.yaml) on CPU, inside the cluster, under the name
+# chat. fromRun takes the place of uri; with no profileName, the model takes
+# the training application's profile and namespace. Pin version: once the
+# model has served, applying the file after a newer run is refused.
+#
+# Before you apply: the run succeeded; the cert-manager and model-serving
+# add-ons (add-ons/); and the model-training add-on publishes models to a
+# bucket (output in add-ons/model-training.yaml) or keeps workspaces on a
+# Shared storage binding.
+#
+# Apply:  astroctl app apply -f from-training-run.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get chat
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: chat
+  source:
+    type: Model
+    model:
+      fromRun:
+        application: chat-sft
+        version: v1
