@@ -11,8 +11,8 @@ runtime, checks the cluster can hold the model, and scales its replicas.
 | [`api-keys-endpoint.yaml`](api-keys-endpoint.yaml) | Qwen3 8B at `https://qwen-chat.example.com`, callable with an API key |
 | [`jwt-endpoint.yaml`](jwt-endpoint.yaml) | Qwen3 8B at `https://chat.example.com`, callable with a JWT from your identity provider |
 | [`queued.yaml`](queued.yaml) | Qwen3 8B taking its GPU through a workload queue |
-| [`from-training-run.yaml`](from-training-run.yaml) | The full model a training run saved ([`../training/sft.yaml`](../training/sft.yaml)), on CPU |
-| [`from-training-run-adapter.yaml`](from-training-run-adapter.yaml) | The LoRA adapter a training run saved ([`../training/sft-lora.yaml`](../training/sft-lora.yaml)), on the base model it trained from |
+| [`from-training-run.yaml`](from-training-run.yaml) | The full model a training run saved ([`../training/sft.yaml`](../training/sft.yaml)), on CPU. [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/serving) |
+| [`from-training-run-adapter.yaml`](from-training-run-adapter.yaml) | The LoRA adapter a training run saved ([`../training/sft-lora.yaml`](../training/sft-lora.yaml)), on the base model it trained from. [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/serving) |
 
 ## Before you apply
 

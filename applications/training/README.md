@@ -7,13 +7,13 @@ Start with a recipe: a training program the cluster offers, so you write no
 code. Name the recipe, a base model and a dataset; the recipe sizes the run
 for the model.
 
-| File | Trains |
-|---|---|
-| [`sft.yaml`](sft.yaml) | A built-in recipe, `astro-sft`: SmolLM2 135M Instruct on the recipe's sample dataset of everyday conversations, every weight, on CPU. Saves a full model |
-| [`sft-lora.yaml`](sft-lora.yaml) | The LoRA recipe, `astro-sft-lora`: the same run, training a small adapter instead. Saves the adapter |
-| [`hf-trainer.yaml`](hf-trainer.yaml) | Your own Hugging Face Trainer script, [`hf-trainer/train.py`](hf-trainer/train.py), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU |
-| [`oumi-sft.yaml`](oumi-sft.yaml) | An [Oumi](https://oumi.ai/docs) config, [`oumi-sft/train.yaml`](oumi-sft/train.yaml), run with `oumi train` by [`oumi-sft/run.sh`](oumi-sft/run.sh), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU |
-| [`qlora.yaml`](qlora.yaml) | QLoRA in your own image: [`qlora/qlora.py`](qlora/qlora.py) in an image you build from [`qlora/Dockerfile`](qlora/Dockerfile) and push to your registry, on your data in a bucket: SmolLM2 135M Instruct on one NVIDIA L4 GPU |
+| File | Trains | Docs |
+|---|---|---|
+| [`sft.yaml`](sft.yaml) | A built-in recipe, `astro-sft`: SmolLM2 135M Instruct on the recipe's sample dataset of everyday conversations, every weight, on CPU. Saves a full model | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/recipes) |
+| [`sft-lora.yaml`](sft-lora.yaml) | The LoRA recipe, `astro-sft-lora`: the same run, training a small adapter instead. Saves the adapter | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/recipes) |
+| [`hf-trainer.yaml`](hf-trainer.yaml) | Your own Hugging Face Trainer script, [`hf-trainer/train.py`](hf-trainer/train.py), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/your-own-code) |
+| [`oumi-sft.yaml`](oumi-sft.yaml) | An [Oumi](https://oumi.ai/docs) config, [`oumi-sft/train.yaml`](oumi-sft/train.yaml), run with `oumi train` by [`oumi-sft/run.sh`](oumi-sft/run.sh), checked out from this repository: SmolLM2 135M Instruct on part of the Alpaca (cleaned) dataset, on CPU | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/your-own-code) |
+| [`qlora.yaml`](qlora.yaml) | QLoRA in your own image: [`qlora/qlora.py`](qlora/qlora.py) in an image you build from [`qlora/Dockerfile`](qlora/Dockerfile) and push to your registry, on your data in a bucket: SmolLM2 135M Instruct on one NVIDIA L4 GPU | [Guide](https://astropulse.io/docs/latest/platform/application-pipeline/application-resource/source/training/your-own-code) |
 
 To serve what a run saved, see
 [`../model/from-training-run.yaml`](../model/from-training-run.yaml) for a
