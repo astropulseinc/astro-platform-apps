@@ -1,0 +1,23 @@
+# A Hugging Face model pinned to one commit
+#
+# Qwen2.5 0.5B Instruct on CPU, read at one exact commit, so every replica and
+# every rollback serves the same weights. Without a pin, hf:// serves whatever
+# the main branch held when the model first served.
+#
+# Before you apply: a profile (profiles/) and the cert-manager and
+# model-serving add-ons (add-ons/).
+#
+# Apply:  astroctl app apply -f pinned-revision.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-pinned
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-pinned
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen2.5-0.5B-Instruct:7ae557604adf67be50417f59c2c2f167def9a775
+      resources:
+        cpu: "2"
+        memory: 8Gi

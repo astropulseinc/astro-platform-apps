@@ -1,0 +1,25 @@
+# A model from your own bucket
+#
+# Qwen2.5 0.5B Instruct on CPU, from a folder in your bucket that holds the
+# model in Hugging Face layout (config.json, tokenizer and .safetensors files).
+# A bucket needs `format`; s3://, gs:// and Azure Blob URLs work the same way.
+#
+# Before you apply: a profile (profiles/); the cert-manager add-on; and the
+# model-serving add-on with the folder under `buckets`
+# (add-ons/model-serving.yaml), which lets models read it.
+#
+# Apply:  astroctl app apply -f from-bucket.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-bucket
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-bucket
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: s3://<YOUR_BUCKET>/models/qwen2.5-0.5b-instruct
+      format: vLLM
+      resources:
+        cpu: "2"
+        memory: 8Gi

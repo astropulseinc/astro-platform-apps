@@ -1,0 +1,30 @@
+# Weights streamed from a bucket into GPU memory
+#
+# Qwen3 32B on 4 NVIDIA L4 GPUs per replica, from your bucket. Stream reads the
+# .safetensors files straight into GPU memory as the runtime starts, instead
+# of downloading them to the node first, so a large model serves sooner. It is
+# not combined with the weight cache or with adapters.
+#
+# Before you apply: a profile (profiles/); the cert-manager add-on; the
+# model-serving add-on with the folder under `buckets`, or with an `identity`
+# that can read it (add-ons/model-serving.yaml); and nodes with 4 L4 GPUs each.
+#
+# Apply:  astroctl app apply -f streamed.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-streamed
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-streamed
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: s3://<YOUR_BUCKET>/models/qwen3-32b
+      format: vLLM
+      serving:
+        weightLoading: Stream
+      resources:
+        accelerator:
+          gpu:
+            model: l4
+            countPerReplica: 4

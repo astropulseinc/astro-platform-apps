@@ -1,0 +1,28 @@
+# A vision model that reads several images per request
+#
+# Qwen2.5 VL 3B Instruct on one NVIDIA L4 per replica. Up to 4 images may come
+# in one request, such as the pages of a document; the runtime's own default is
+# one.
+#
+# Before you apply: a profile (profiles/); the cert-manager and model-serving
+# add-ons; and GPU capacity (see gpu.yaml).
+#
+# Apply:  astroctl app apply -f vision.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-vision
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-vision
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen2.5-VL-3B-Instruct
+      resources:
+        accelerator:
+          gpu:
+            model: l4
+            countPerReplica: 1
+      serving:
+        multimodal:
+          maxImagesPerPrompt: 4

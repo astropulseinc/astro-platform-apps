@@ -1,0 +1,30 @@
+# A model on Spot GPUs
+#
+# Qwen3 8B on one NVIDIA L4 per replica, on Spot capacity, which costs less and
+# can be reclaimed by the cloud. Two replicas keep it serving while one is
+# replaced. `Any`, the default, takes whichever the node pool has.
+#
+# Before you apply: a profile (profiles/); the cert-manager and model-serving
+# add-ons; and GPU capacity that offers Spot, such as the karpenter GPU node
+# pool (add-ons/karpenter-gpu-pool.yaml).
+#
+# Apply:  astroctl app apply -f spot.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-spot
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-spot
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen3-8B
+      resources:
+        accelerator:
+          gpu:
+            model: l4
+            countPerReplica: 1
+            capacityType: Spot
+      scaling:
+        minReplicas: 2
+        maxReplicas: 2

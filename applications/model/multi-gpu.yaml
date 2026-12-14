@@ -1,0 +1,27 @@
+# A model split across several GPUs of one node
+#
+# Qwen3 32B on 4 NVIDIA L4 GPUs per replica. The runtime splits the model
+# across the replica's GPUs (tensor parallel); every GPU of a replica is on
+# one node.
+#
+# Before you apply: a profile (profiles/); the cert-manager and model-serving
+# add-ons; and nodes with 4 L4 GPUs each, such as a GPU node group
+# (clusters/aws/eks/gpu-node-group.yaml) or the karpenter GPU node pool
+# (add-ons/karpenter-gpu-pool.yaml).
+#
+# Apply:  astroctl app apply -f multi-gpu.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-32b
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-32b
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen3-32B
+      resources:
+        accelerator:
+          gpu:
+            model: l4
+            countPerReplica: 4

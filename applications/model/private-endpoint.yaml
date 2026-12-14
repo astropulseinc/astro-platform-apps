@@ -1,0 +1,30 @@
+# A model endpoint reachable only from your network
+#
+# Qwen2.5 0.5B Instruct on CPU at qwen-private.example.com, through an internal
+# load balancer: reachable from the cluster's network, not the internet, and
+# callable with an API key from the access policy.
+#
+# Before you apply: a profile (profiles/); your domain verified (Integrations >
+# Domains); the cert-manager add-on with a DNS solver
+# (add-ons/cert-manager-letsencrypt-dns.yaml); the model-serving and gateway
+# add-ons; and the access policy (access-policies/api-keys.yaml).
+#
+# Apply:  astroctl app apply -f private-endpoint.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-private
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-private
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen2.5-0.5B-Instruct
+      resources:
+        cpu: "2"
+        memory: 8Gi
+  externalAccess:
+    domain: example.com               # served at qwen-private.example.com
+    exposure: Private
+    accessPolicyRef:
+      name: partner-keys

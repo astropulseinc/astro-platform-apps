@@ -1,0 +1,30 @@
+# Weights cached on the node's disk
+#
+# Qwen3 8B on one NVIDIA L4 per replica, with its weights kept on the disks of
+# the nodes the model-serving add-on's cache lists, so a new replica there
+# starts from the local copy instead of downloading again. `size` is the
+# model's size on disk, rounded up.
+#
+# Before you apply: a profile (profiles/); the cert-manager add-on; and the
+# model-serving add-on with `modelCache` on the GPU nodes
+# (add-ons/model-serving.yaml).
+#
+# Apply:  astroctl app apply -f cached.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-cached
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-cached
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen3-8B
+      resources:
+        accelerator:
+          gpu:
+            model: l4
+            countPerReplica: 1
+      cache:
+        enabled: true
+        size: 20Gi

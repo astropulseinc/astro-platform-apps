@@ -1,0 +1,31 @@
+# Several LoRA adapters on one base model
+#
+# Qwen2.5 0.5B Instruct on CPU with two LoRA adapters beside it, up to 8. A
+# request picks one by the model name it sends: support or sales for an
+# adapter, qwen-adapters for the base model. Each adapter folder holds what its
+# trainer saved (adapter_config.json and adapter weights). Adapters above rank
+# 16 need serving.maxAdapterRank.
+#
+# Before you apply: a profile (profiles/); the cert-manager add-on; and the
+# model-serving add-on able to read the adapters' bucket folder
+# (add-ons/model-serving.yaml).
+#
+# Apply:  astroctl app apply -f adapters.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-adapters
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-adapters
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen2.5-0.5B-Instruct
+      adapters:
+        - name: support
+          uri: s3://<YOUR_BUCKET>/adapters/support
+        - name: sales
+          uri: s3://<YOUR_BUCKET>/adapters/sales
+      resources:
+        cpu: "2"
+        memory: 8Gi
