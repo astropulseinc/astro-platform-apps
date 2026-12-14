@@ -1,0 +1,27 @@
+# Context length, KV cache and concurrent requests
+#
+# Qwen2.5 0.5B Instruct on CPU with the runtime's limits set: a 4096-token
+# context window, 2 GiB of memory for the KV cache, and at most 16 requests at
+# once per replica, after which requests wait.
+#
+# Before you apply: a profile (profiles/) and the cert-manager and
+# model-serving add-ons (add-ons/).
+#
+# Apply:  astroctl app apply -f serving-limits.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get qwen-limits
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: qwen-limits
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: hf://Qwen/Qwen2.5-0.5B-Instruct
+      serving:
+        maxContextTokens: 4096
+        kvCacheSize: 2Gi
+        maxConcurrentRequests: 16
+      resources:
+        cpu: "2"
+        memory: 8Gi

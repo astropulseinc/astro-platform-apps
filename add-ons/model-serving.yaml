@@ -13,6 +13,12 @@ spec:
   clusterName: <YOUR_CLUSTER_NAME>
   configuration:
     modelServing: {}
+    # Let models read your bucket folders (applications/model/from-bucket.yaml).
+    # On a cluster AstroPulse created, AstroPulse creates the identity models
+    # read as, allowed only these folders:
+    # modelServing:
+    #   buckets:
+    #     - uri: s3://<YOUR_BUCKET>/models
     # Keep weights on the nodes of these groups:
     # modelServing:
     #   modelCache:

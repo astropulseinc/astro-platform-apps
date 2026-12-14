@@ -1,0 +1,25 @@
+# Serve a LoRA adapter a training run saved, on its base model
+#
+# Serves run v1 of the training application chat-sft-lora
+# (applications/training/sft-lora.yaml). AstroPulse serves the model the run
+# trained from, SmolLM2 135M Instruct at the commit the run downloaded, with
+# the adapter beside it. A request sends the model name chat-sft-lora to reach
+# the adapter, and chat-lora to reach the base model.
+#
+# Before you apply: the run succeeded; the cert-manager and model-serving
+# add-ons (add-ons/); and the model-training add-on publishes models to a
+# bucket the model-serving add-on can read (output in
+# add-ons/model-training.yaml), or keeps workspaces on a Shared storage binding.
+#
+# Apply:  astroctl app apply -f from-training-run-adapter.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get chat-lora
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: chat-lora
+  source:
+    type: Model
+    model:
+      fromRun:
+        application: chat-sft-lora
+        version: v1

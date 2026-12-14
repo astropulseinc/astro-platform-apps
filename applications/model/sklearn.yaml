@@ -1,0 +1,33 @@
+# A predictive model: scikit-learn, scaled on CPU
+#
+# A scikit-learn model saved as model.joblib in your bucket, such as the Iris
+# classifier from KServe's scikit-learn sample, served with the scikit-learn
+# runtime on the Open Inference Protocol (V2) at
+# /v2/models/iris-sklearn/infer. Replicas scale from 1 to 3 on CPU use.
+# Other formats work the same way: XGBoost, LightGBM, TensorFlow, PyTorch,
+# ONNX, TensorRT, Triton, MLflow, PMML and Paddle.
+#
+# Before you apply: a profile (profiles/); the cert-manager add-on; and the
+# model-serving add-on with the folder under `buckets`
+# (add-ons/model-serving.yaml).
+#
+# Apply:  astroctl app apply -f sklearn.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get iris-sklearn
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: iris-sklearn
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Model
+    model:
+      uri: gs://<YOUR_BUCKET>/models/iris-sklearn
+      format: SKLearn
+      serving:
+        apiFormat: V2
+      scaling:
+        minReplicas: 1
+        maxReplicas: 3
+        metric:
+          cpu:
+            target: "60"              # CPU use percent per replica

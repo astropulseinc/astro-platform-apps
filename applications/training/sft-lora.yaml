@@ -1,0 +1,29 @@
+# Fine-tune a chat model with LoRA, from a built-in recipe
+#
+# The same run as sft.yaml with astro-sft-lora: it trains a small adapter
+# beside the model's frozen weights, which is cheaper and faster, and saves
+# the adapter. Serve it on its base model with
+# applications/model/from-training-run-adapter.yaml. To change a setting,
+# add it as text under recipe.settings, such as loraRank: "32"; each one left
+# out takes the recipe's default.
+#
+# Before you apply: a profile (profiles/) and the model-training add-on
+# (add-ons/model-training.yaml).
+#
+# Apply:  astroctl app apply -f sft-lora.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get chat-sft-lora
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: chat-sft-lora
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Training
+    training:
+      type: Recipe
+      recipe:
+        name: astro-sft-lora
+      baseModel:
+        uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
+      dataset:
+        uri: hf://HuggingFaceTB/everyday-conversations-llama3.1-2k

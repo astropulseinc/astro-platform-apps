@@ -1,0 +1,28 @@
+# Fine-tune a chat model with a built-in recipe: no code, no image
+#
+# SmolLM2 135M Instruct fine-tuned on the recipe's sample dataset of everyday
+# conversations with astro-sft, supervised fine-tuning of every weight. The
+# run saves a full model you can serve (applications/model/from-training-run.yaml).
+# A model this small trains on CPU with the recipe's defaults; for a larger
+# one, the recipe picks GPUs by the model's size.
+#
+# Before you apply: a profile (profiles/) and the model-training add-on
+# (add-ons/model-training.yaml).
+#
+# Apply:  astroctl app apply -f sft.yaml --dry-run, then without --dry-run
+# Check:  astroctl app get chat-sft
+apiVersion: platform.astropulse.io/v1
+kind: Application
+spec:
+  name: chat-sft
+  profileName: <YOUR_PROFILE_NAME>
+  source:
+    type: Training
+    training:
+      type: Recipe
+      recipe:
+        name: astro-sft
+      baseModel:
+        uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
+      dataset:
+        uri: hf://HuggingFaceTB/everyday-conversations-llama3.1-2k
